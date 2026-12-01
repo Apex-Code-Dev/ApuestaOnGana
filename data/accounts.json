@@ -1,0 +1,502 @@
+[
+  {
+    "id": "acc-1jagger",
+    "token": "9f3a7c1e4b82d605",
+    "pin": "",
+    "name": "1jagger",
+    "mark": "1J",
+    "lastName": "Kick",
+    "affiliateId": "2148",
+    "email": "panchitofourtyseven@gmail.com",
+    "phone": "+56976757674",
+    "kick": "1jagger",
+    "stats": {
+      "clicks": "117",
+      "ftd": "95",
+      "firstDep": "1,287,451",
+      "retention": "797,655",
+      "deposits": "2,085,106",
+      "withdrawals": "1,736,030",
+      "net": "349,076",
+      "depCount": "111",
+      "signups": "105",
+      "balance": "0.00",
+      "campaignId": "1021456"
+    },
+    "series": [
+      {
+        "date": "26/10",
+        "signups": 1,
+        "ftd": 0,
+        "qual": 0,
+        "dep": 12400,
+        "net": 2150
+      },
+      {
+        "date": "27/10",
+        "signups": 0,
+        "ftd": 0,
+        "qual": 0,
+        "dep": 2516,
+        "net": 453
+      },
+      {
+        "date": "28/10",
+        "signups": 0,
+        "ftd": 0,
+        "qual": 0,
+        "dep": 3261,
+        "net": 600
+      },
+      {
+        "date": "29/10",
+        "signups": 0,
+        "ftd": 0,
+        "qual": 0,
+        "dep": 4006,
+        "net": 746
+      },
+      {
+        "date": "30/10",
+        "signups": 0,
+        "ftd": 0,
+        "qual": 0,
+        "dep": 4751,
+        "net": 892
+      },
+      {
+        "date": "31/10",
+        "signups": 0,
+        "ftd": 0,
+        "qual": 0,
+        "dep": 5496,
+        "net": 1039
+      },
+      {
+        "date": "01/11",
+        "signups": 0,
+        "ftd": 0,
+        "qual": 0,
+        "dep": 6241,
+        "net": 1185
+      },
+      {
+        "date": "02/11",
+        "signups": 2,
+        "ftd": 1,
+        "qual": 1,
+        "dep": 48900,
+        "net": 9320
+      },
+      {
+        "date": "03/11",
+        "signups": 1,
+        "ftd": 0,
+        "qual": 1,
+        "dep": 14360,
+        "net": 2538
+      },
+      {
+        "date": "04/11",
+        "signups": 1,
+        "ftd": 1,
+        "qual": 1,
+        "dep": 21733,
+        "net": 3744
+      },
+      {
+        "date": "05/11",
+        "signups": 2,
+        "ftd": 1,
+        "qual": 1,
+        "dep": 29107,
+        "net": 4951
+      },
+      {
+        "date": "06/11",
+        "signups": 2,
+        "ftd": 2,
+        "qual": 2,
+        "dep": 36481,
+        "net": 6158
+      },
+      {
+        "date": "07/11",
+        "signups": 3,
+        "ftd": 2,
+        "qual": 2,
+        "dep": 43855,
+        "net": 7364
+      },
+      {
+        "date": "08/11",
+        "signups": 3,
+        "ftd": 2,
+        "qual": 2,
+        "dep": 51229,
+        "net": 8571
+      },
+      {
+        "date": "09/11",
+        "signups": 24,
+        "ftd": 18,
+        "qual": 20,
+        "dep": 410220,
+        "net": 68440
+      },
+      {
+        "date": "10/11",
+        "signups": 3,
+        "ftd": 2,
+        "qual": 3,
+        "dep": 54283,
+        "net": 9058
+      },
+      {
+        "date": "11/11",
+        "signups": 3,
+        "ftd": 2,
+        "qual": 2,
+        "dep": 49963,
+        "net": 8339
+      },
+      {
+        "date": "12/11",
+        "signups": 3,
+        "ftd": 2,
+        "qual": 2,
+        "dep": 45643,
+        "net": 7620
+      },
+      {
+        "date": "13/11",
+        "signups": 2,
+        "ftd": 2,
+        "qual": 2,
+        "dep": 41323,
+        "net": 6901
+      },
+      {
+        "date": "14/11",
+        "signups": 2,
+        "ftd": 2,
+        "qual": 2,
+        "dep": 37003,
+        "net": 6182
+      },
+      {
+        "date": "15/11",
+        "signups": 2,
+        "ftd": 2,
+        "qual": 2,
+        "dep": 32683,
+        "net": 5463
+      },
+      {
+        "date": "16/11",
+        "signups": 12,
+        "ftd": 11,
+        "qual": 11,
+        "dep": 198540,
+        "net": 33210
+      },
+      {
+        "date": "17/11",
+        "signups": 2,
+        "ftd": 1,
+        "qual": 1,
+        "dep": 26746,
+        "net": 4450
+      },
+      {
+        "date": "18/11",
+        "signups": 1,
+        "ftd": 1,
+        "qual": 1,
+        "dep": 25129,
+        "net": 4156
+      },
+      {
+        "date": "19/11",
+        "signups": 1,
+        "ftd": 1,
+        "qual": 1,
+        "dep": 23512,
+        "net": 3863
+      },
+      {
+        "date": "20/11",
+        "signups": 1,
+        "ftd": 1,
+        "qual": 1,
+        "dep": 21895,
+        "net": 3569
+      },
+      {
+        "date": "21/11",
+        "signups": 1,
+        "ftd": 1,
+        "qual": 1,
+        "dep": 20278,
+        "net": 3275
+      },
+      {
+        "date": "22/11",
+        "signups": 1,
+        "ftd": 1,
+        "qual": 1,
+        "dep": 18661,
+        "net": 2981
+      },
+      {
+        "date": "23/11",
+        "signups": 4,
+        "ftd": 4,
+        "qual": 5,
+        "dep": 119305,
+        "net": 18808
+      },
+      {
+        "date": "24/11",
+        "signups": 1,
+        "ftd": 1,
+        "qual": 1,
+        "dep": 19688,
+        "net": 3153
+      },
+      {
+        "date": "25/11",
+        "signups": 1,
+        "ftd": 1,
+        "qual": 1,
+        "dep": 22333,
+        "net": 3619
+      },
+      {
+        "date": "26/11",
+        "signups": 1,
+        "ftd": 1,
+        "qual": 1,
+        "dep": 24978,
+        "net": 4085
+      },
+      {
+        "date": "27/11",
+        "signups": 1,
+        "ftd": 1,
+        "qual": 1,
+        "dep": 27623,
+        "net": 4552
+      },
+      {
+        "date": "28/11",
+        "signups": 2,
+        "ftd": 1,
+        "qual": 2,
+        "dep": 30268,
+        "net": 5018
+      },
+      {
+        "date": "29/11",
+        "signups": 2,
+        "ftd": 2,
+        "qual": 2,
+        "dep": 32912,
+        "net": 5484
+      },
+      {
+        "date": "30/11",
+        "signups": 15,
+        "ftd": 13,
+        "qual": 14,
+        "dep": 248900,
+        "net": 41650
+      },
+      {
+        "date": "01/12",
+        "signups": 2,
+        "ftd": 2,
+        "qual": 2,
+        "dep": 38202,
+        "net": 6416
+      },
+      {
+        "date": "02/12",
+        "signups": 3,
+        "ftd": 2,
+        "qual": 2,
+        "dep": 40847,
+        "net": 6882
+      },
+      {
+        "date": "03/12",
+        "signups": 3,
+        "ftd": 2,
+        "qual": 3,
+        "dep": 43492,
+        "net": 7348
+      },
+      {
+        "date": "04/12",
+        "signups": 3,
+        "ftd": 3,
+        "qual": 3,
+        "dep": 46136,
+        "net": 7815
+      },
+      {
+        "date": "05/12",
+        "signups": 3,
+        "ftd": 3,
+        "qual": 3,
+        "dep": 48781,
+        "net": 8281
+      },
+      {
+        "date": "06/12",
+        "signups": 3,
+        "ftd": 3,
+        "qual": 3,
+        "dep": 51426,
+        "net": 8747
+      }
+    ],
+    "payments": [
+      [
+        "30/11/2026",
+        "PAY-2148-04",
+        "Transferencia",
+        "CLP 86,400",
+        "Pendiente"
+      ],
+      [
+        "16/11/2026",
+        "PAY-2148-03",
+        "Transferencia",
+        "CLP 54,200",
+        "Pagado"
+      ],
+      [
+        "02/11/2026",
+        "PAY-2148-02",
+        "Kick",
+        "CLP 12,800",
+        "Pagado"
+      ],
+      [
+        "16/10/2026",
+        "PAY-2148-01",
+        "Transferencia",
+        "CLP 4,150",
+        "Pagado"
+      ]
+    ],
+    "trendVersion": 2
+  },
+  {
+    "id": "acc-1naeve",
+    "token": "c71e4a90b2d63815",
+    "pin": "",
+    "name": "1naeve",
+    "mark": "1N",
+    "lastName": "Kick",
+    "affiliateId": "2216",
+    "email": "1naeve@kick.com",
+    "phone": "+56981224761",
+    "kick": "1naeve",
+    "stats": {
+      "clicks": "51",
+      "ftd": "40",
+      "firstDep": "554,972",
+      "retention": "343,828",
+      "deposits": "898,800",
+      "withdrawals": "748,560",
+      "net": "150,240",
+      "depCount": "46",
+      "signups": "45",
+      "balance": "0.00",
+      "campaignId": "1021784"
+    },
+    "series": [
+      {
+        "date": "26/10",
+        "signups": 1,
+        "ftd": 0,
+        "qual": 0,
+        "dep": 10800,
+        "net": 1860
+      },
+      {
+        "date": "02/11",
+        "signups": 1,
+        "ftd": 1,
+        "qual": 1,
+        "dep": 42100,
+        "net": 8020
+      },
+      {
+        "date": "09/11",
+        "signups": 21,
+        "ftd": 15,
+        "qual": 17,
+        "dep": 354800,
+        "net": 59220
+      },
+      {
+        "date": "16/11",
+        "signups": 11,
+        "ftd": 10,
+        "qual": 10,
+        "dep": 172400,
+        "net": 28840
+      },
+      {
+        "date": "23/11",
+        "signups": 4,
+        "ftd": 3,
+        "qual": 4,
+        "dep": 103900,
+        "net": 16380
+      },
+      {
+        "date": "30/11",
+        "signups": 13,
+        "ftd": 11,
+        "qual": 12,
+        "dep": 214800,
+        "net": 35920
+      }
+    ],
+    "payments": [
+      [
+        "30/11/2026",
+        "PAY-2216-04",
+        "Kick",
+        "CLP 71,900",
+        "Pendiente"
+      ],
+      [
+        "16/11/2026",
+        "PAY-2216-03",
+        "Transferencia",
+        "CLP 48,600",
+        "Pagado"
+      ],
+      [
+        "02/11/2026",
+        "PAY-2216-02",
+        "Transferencia",
+        "CLP 9,400",
+        "Pagado"
+      ],
+      [
+        "19/10/2026",
+        "PAY-2216-01",
+        "Kick",
+        "CLP 3,250",
+        "Pagado"
+      ]
+    ],
+    "trendVersion": 2
+  }
+]

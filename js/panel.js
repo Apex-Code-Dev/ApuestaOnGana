@@ -1,12 +1,12 @@
 const kpis = [
-  ["BotClicks", "43", "43", "M2 22 C 18 22, 28 20, 40 16 S 62 10, 78 14 S 108 22, 128 18 S 150 12, 168 16"],
-  ["FTD calificados", "34", "34", "M2 20 C 20 20, 30 18, 46 14 S 70 8, 90 12 S 120 20, 150 15 S 160 18, 168 14"],
-  ["Primeros depósitos", "487,405", "487,405", "M2 18 C 22 16, 36 18, 52 12 S 80 8, 100 13 S 130 20, 168 12"],
-  ["Depósitos de retención", "301,960", "301,960", "M2 16 C 24 18, 40 14, 58 16 S 86 20, 108 12 S 140 10, 168 16"],
-  ["Depósitos", "789,365", "789,365", "M2 20 C 20 22, 40 16, 60 18 S 90 12, 112 14 S 140 20, 168 13"],
-  ["Retiros", "657,437", "657,437", "M2 14 C 24 12, 40 18, 62 16 S 92 8, 116 12 S 145 20, 168 15"],
-  ["Depósitos netos", "131,928", "131,928", "M2 18 C 26 20, 44 14, 66 16 S 98 20, 120 12 S 148 14, 168 18"],
-  ["Recuento de depósitos", "39", "39", "M2 16 C 22 14, 40 18, 58 12 S 90 10, 114 16 S 145 20, 168 14"]
+  ["BotClicks", "58", "58", "M2 22 C 18 22, 28 20, 40 16 S 62 10, 78 14 S 108 22, 128 18 S 150 12, 168 16"],
+  ["FTD calificados", "47", "47", "M2 20 C 20 20, 30 18, 46 14 S 70 8, 90 12 S 120 20, 150 15 S 160 18, 168 14"],
+  ["Primeros depósitos", "641,078", "641,078", "M2 18 C 22 16, 36 18, 52 12 S 80 8, 100 13 S 130 20, 168 12"],
+  ["Depósitos de retención", "397,187", "397,187", "M2 16 C 24 18, 40 14, 58 16 S 86 20, 108 12 S 140 10, 168 16"],
+  ["Depósitos", "1,038,265", "1,038,265", "M2 20 C 20 22, 40 16, 60 18 S 90 12, 112 14 S 140 20, 168 13"],
+  ["Retiros", "864,687", "864,687", "M2 14 C 24 12, 40 18, 62 16 S 92 8, 116 12 S 145 20, 168 15"],
+  ["Depósitos netos", "173,578", "173,578", "M2 18 C 26 20, 44 14, 66 16 S 98 20, 120 12 S 148 14, 168 18"],
+  ["Recuento de depósitos", "55", "55", "M2 16 C 22 14, 40 18, 58 12 S 90 10, 114 16 S 145 20, 168 14"]
 ];
 
 const kpiRoot = document.getElementById("kpis");
@@ -68,7 +68,24 @@ document.getElementById("collapse").addEventListener("click", () => {
   document.getElementById("side").classList.toggle("collapsed");
 });
 
-const STORE_KEY = "betonwin-panel";
+const ACCOUNTS_KEY = "betonwin-accounts";
+function readAccounts() {
+  try { return JSON.parse(localStorage.getItem(ACCOUNTS_KEY)) || []; }
+  catch (err) { return []; }
+}
+function sessionAccount() {
+  const id = sessionStorage.getItem("betonwin-session") || "";
+  return readAccounts().find((account) => account.id === id) || null;
+}
+function accountLinks(account) {
+  const id = account ? account.affiliateId : "2148";
+  const token = account && account.token ? account.token : "9f3a7c1e4b82d605";
+  return {
+    click: "https://betonwinaff.track360.io/c/" + id + "/" + token + "x1",
+    ref: "https://betonwinaff.track360.io/r/" + id + "/" + token + "x2"
+  };
+}
+const STORE_KEY = "betonwin-panel:" + (sessionStorage.getItem("betonwin-session") || "guest");
 function loadStore() {
   try { return JSON.parse(localStorage.getItem(STORE_KEY)) || {}; }
   catch (err) { return {}; }
@@ -84,6 +101,7 @@ function saveStore(patch) {
       toast("La foto pesa demasiado. El resto quedó guardado.");
     }
   }
+  if (typeof persistPanel === "function") persistPanel(sessionStorage.getItem("betonwin-session") || "", loadStore());
   return next;
 }
 function toast(msg) {
@@ -216,7 +234,8 @@ function applyFilterView() {
   }
   if (camp) {
     const hit = active.filter((f) => f.field === "Campaña" || f.field === "Canal");
-    camp.style.display = hit.length && !hit.some((f) => "1jagger".includes(f.value.toLowerCase())) ? "none" : "";
+    const handle = ((sessionAccount() && sessionAccount().kick) || "1jagger").toLowerCase();
+    camp.style.display = hit.length && !hit.some((f) => handle.includes(f.value.toLowerCase())) ? "none" : "";
   }
 }
 document.getElementById("applyFilters").addEventListener("click", () => {
@@ -229,7 +248,7 @@ document.getElementById("applyFilters").addEventListener("click", () => {
 });
 
 document.getElementById("copyBtn").addEventListener("click", async () => {
-  const value = "https://betonwinaff.track360.io/c/2148/9f3a7c1e4b82d605x1";
+  const value = document.getElementById("trackInput").value;
   try { await navigator.clipboard.writeText(value); } catch (e) {}
   const toast = document.getElementById("toast");
   toast.classList.add("show");
@@ -239,12 +258,12 @@ document.getElementById("copyBtn").addEventListener("click", async () => {
 document.getElementById("tabLink").addEventListener("click", () => {
   document.getElementById("tabLink").classList.add("on");
   document.getElementById("tabRef").classList.remove("on");
-  document.getElementById("trackInput").value = "https://betonwinaff.track360.io/c/2148/9f3a7c1e4b82d605x1";
+  document.getElementById("trackInput").value = accountLinks(sessionAccount()).click;
 });
 document.getElementById("tabRef").addEventListener("click", () => {
   document.getElementById("tabRef").classList.add("on");
   document.getElementById("tabLink").classList.remove("on");
-  document.getElementById("trackInput").value = "https://betonwinaff.track360.io/c/2148/r/51ab90e3c5d4286fx2";
+  document.getElementById("trackInput").value = accountLinks(sessionAccount()).ref;
 });
 
 const dashboard = document.getElementById("dashboard");
@@ -279,7 +298,8 @@ const reportCatalog = {
       ["02/11", "2", "1", "1", "48,900", "9,320"],
       ["09/11", "24", "18", "20", "410,220", "68,440"],
       ["16/11", "12", "11", "11", "198,540", "33,210"],
-      ["23/11", "4", "4", "5", "119,305", "18,808"]
+      ["23/11", "4", "4", "5", "119,305", "18,808"],
+      ["30/11", "15", "13", "14", "248,900", "41,650"]
     ]
   },
   datos: {
@@ -290,7 +310,8 @@ const reportCatalog = {
     rows: [
       ["09/11", "1jagger", "24", "18", "410,220", "68,440", "0%", "CLP 0", "Sin trato"],
       ["16/11", "1jagger", "12", "11", "198,540", "33,210", "0%", "CLP 0", "Sin trato"],
-      ["23/11", "1jagger", "4", "5", "119,305", "18,808", "0%", "CLP 0", "Sin trato"]
+      ["23/11", "1jagger", "4", "5", "119,305", "18,808", "0%", "CLP 0", "Sin trato"],
+      ["30/11", "1jagger", "15", "13", "248,900", "41,650", "0%", "CLP 0", "Sin trato"]
     ]
   },
   cohort: {
@@ -414,17 +435,23 @@ function esc(value) {
 }
 let avatarColor = savedStore.avatarColor || "#02252d";
 let avatarPhoto = savedStore.avatarPhoto || "";
+const sessionNow = sessionAccount();
 let contacts = Array.isArray(savedStore.contacts) ? savedStore.contacts : [
-  { id: "phone", kind: "Phone", value: "+56976757674", tags: "Soporte técnico, AtAnyTime", principal: false },
-  { id: "kick", kind: "Kick", value: "1jagger", tags: "Soporte técnico", principal: true }
+  { id: "phone", kind: "Phone", value: sessionNow ? sessionNow.phone : "+56976757674", tags: "Soporte técnico, AtAnyTime", principal: false },
+  { id: "kick", kind: "Kick", value: sessionNow ? sessionNow.kick : "1jagger", tags: "Soporte técnico", principal: true }
 ];
 let documents = Array.isArray(savedStore.documents) ? savedStore.documents : [];
 
 function initialsOf(first, last) {
-  if ((first || "").toLowerCase() === "1jagger") return "1J";
+  if (/^1[a-zA-Z]/.test(first || "")) return "1" + first[1].toUpperCase();
   return (((first || "")[0] || "") + ((last || "")[0] || "")).toUpperCase() || "1J";
 }
 function paintAvatar(initials) {
+  const account = typeof sessionAccount === "function" ? sessionAccount() : null;
+  const mark = account && String(account.mark || "").trim();
+  initials = mark ? mark.slice(0, 2).toUpperCase() : initials;
+  const browserBadge = document.querySelector(".browser-profile");
+  if (browserBadge) browserBadge.textContent = initials;
   const profile = document.getElementById("profileAvatar");
   const top = document.getElementById("topAvatar");
   [profile, top].forEach((el) => {
@@ -553,8 +580,11 @@ document.querySelectorAll(".profile-tab").forEach((tab) => {
 });
 
 const profileDefaults = {
-  firstName: "1jagger", lastName: "Kick", assoc: "Affiliate", entity: "Individual",
-  email: "panchitofourtyseven@gmail.com", birth: "", tz: "Seleccione la zona horaria",
+  firstName: sessionNow ? sessionNow.name : "1jagger",
+  lastName: sessionNow ? sessionNow.lastName : "Kick",
+  assoc: "Affiliate", entity: "Individual",
+  email: sessionNow ? sessionNow.email : "panchitofourtyseven@gmail.com",
+  birth: "", tz: "Seleccione la zona horaria",
   lang: "Seleccionar idioma", country: "País", region: "", city: "", street: "", zip: ""
 };
 
@@ -629,9 +659,10 @@ document.getElementById("profileForm").addEventListener("submit", (e) => {
 document.getElementById("resetProfile").addEventListener("click", () => {
   avatarColor = "#02252d";
   avatarPhoto = "";
+  const active = sessionAccount();
   contacts = [
-    { id: "phone", kind: "Phone", value: "+56976757674", tags: "Soporte técnico, AtAnyTime", principal: false },
-    { id: "kick", kind: "Kick", value: "1jagger", tags: "Soporte técnico", principal: true }
+    { id: "phone", kind: "Phone", value: active ? active.phone : "+56976757674", tags: "Soporte técnico, AtAnyTime", principal: false },
+    { id: "kick", kind: "Kick", value: active ? active.kick : "1jagger", tags: "Soporte técnico", principal: true }
   ];
   writeProfile(profileDefaults);
   document.getElementById("fileNote").textContent = "No se ha seleccionado ningún archivo, máximo 2 MB";
@@ -644,6 +675,20 @@ document.getElementById("saveProfile").addEventListener("click", () => {
   const data = readProfile();
   writeProfile(data);
   saveStore({ profile: data, avatarColor, avatarPhoto, contacts });
+  const active = sessionAccount();
+  if (active) {
+    active.name = data.firstName.trim();
+    active.lastName = data.lastName.trim();
+    active.email = data.email.trim();
+    const list = readAccounts();
+    const index = list.findIndex((item) => item.id === active.id);
+    if (index >= 0) {
+      list[index] = active;
+      localStorage.setItem(ACCOUNTS_KEY, JSON.stringify(list));
+    }
+    document.getElementById("affPill").textContent = "Affiliate Id: " + active.affiliateId;
+    document.getElementById("campName").textContent = active.name;
+  }
   toast("Perfil guardado");
 });
 document.getElementById("passBtn").addEventListener("click", () => {
@@ -721,7 +766,7 @@ const modules = {
   campanas: {
     title: "Gerente de campañas",
     headers: ["ID", "Campaña", "Trato", "Clics", "FTDs", "Estado"],
-    rows: [["1021456", "1jagger", "No Commission", "43", "34", "Activa"]]
+    rows: [["1021456", "1jagger", "No Commission", "58", "47", "Activa"]]
   },
   herramientas: {
     title: "Herramientas",
@@ -786,6 +831,7 @@ document.getElementById("modAdd").addEventListener("click", () => {
   const cfg = modules[currentModule];
   cfg.rows.unshift(cfg.headers.map((h, i) => h === "Acción" ? "Copiar" : (i === 0 ? "Nuevo" : "—")));
   saveStore({ modules });
+  syncPayments();
   renderModule();
   toast("Fila agregada");
 });
@@ -796,7 +842,19 @@ document.getElementById("modTable").addEventListener("focusout", (e) => {
   const cfg = modules[currentModule];
   cfg.rows[Number(tr.dataset.i)] = [...tr.cells].map((cell, ci) => cfg.headers[ci] === "Acción" ? "Copiar" : cell.innerText.trim());
   saveStore({ modules });
+  syncPayments();
 });
+
+function syncPayments() {
+  if (currentModule !== "pagos" || typeof sessionAccount !== "function") return;
+  const account = sessionAccount();
+  if (!account) return;
+  const list = readAccounts();
+  const found = list.find((item) => item.id === account.id);
+  if (!found) return;
+  found.payments = modules.pagos.rows.map((row) => row.slice());
+  saveAccounts(list);
+}
 document.getElementById("modTable").addEventListener("click", async (e) => {
   const btn = e.target.closest(".copy-row");
   if (!btn) return;
@@ -828,7 +886,7 @@ document.querySelector(".legend").addEventListener("click", (e) => {
   span.style.opacity = hidden ? "1" : ".35";
 });
 
-const metricValues = { Signups: "38", FTDs: "34", Registros: "43" };
+const metricValues = { Signups: "52", FTDs: "47", Registros: "58" };
 const metricNames = Object.keys(metricValues);
 document.getElementById("metricBtn").addEventListener("click", () => {
   const label = document.getElementById("metricLabel");
